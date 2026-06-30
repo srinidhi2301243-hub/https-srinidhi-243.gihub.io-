@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Chat Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/chat.css') }}">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="chat-container">
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <div class="profile">
+
+            <div class="avatar">
+                {{ current_user.username[0].upper() }}
+            </div>
+
+            <h3>{{ current_user.username }}</h3>
+
+        </div>
+
+        <div class="search-box">
+
+            <i class="fa fa-search"></i>
+
+            <input type="text"
+                   placeholder="Search users">
+
+        </div>
+
+        <div class="users">
+
+            <div class="user-card">
+
+                <div class="status online"></div>
+
+                <div class="avatar-small">A</div>
+
+                <span>Alex</span>
+
+            </div>
+
+            <div class="user-card">
+
+                <div class="status offline"></div>
+
+                <div class="avatar-small">S</div>
+
+                <span>Sarah</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Main Chat Area -->
+
+    <div class="chat-area">
+
+        <div class="chat-header">
+
+    <h2>💬 Real-Time Chat</h2>
+
+    <div>
+
+        <button class="dark-btn" onclick="toggleDarkMode()">
+            🌙
+        </button>
+
+        <a href="/logout">
+            <button class="logout-btn">
+                Logout
+            </button>
+        </a>
+
+    </div>
+
+</div>
+
+        <div class="messages">
+
+            <div class="message sent">
+
+                Hello Srinidhi 👋
+
+                <span>10:30 AM</span>
+
+            </div>
+
+            <div class="message received">
+
+                Welcome to Chat App 😊
+
+                <span>10:31 AM</span>
+
+            </div>
+
+        </div>
+
+        <div class="message-box">
+
+            <button class="emoji-btn">
+                😊
+            </button>
+
+            <input type="text"
+                   placeholder="Type a message">
+
+            <button class="send-btn">
+                <i class="fa fa-paper-plane"></i>
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+
+<script src="{{ url_for('static',
+filename='js/chat.js') }}"></script>
+
+</body>
+</html>
